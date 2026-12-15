@@ -1,24 +1,24 @@
-# README
+# Task Manager
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails 8 app for managing projects and their tasks.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+* Ruby 3.4 (see `.ruby-version`)
+* SQLite 3 (bundled with the `sqlite3` gem)
 
-* System dependencies
+## Setup
 
-* Configuration
+```sh
+bundle install
+bin/rails db:prepare
+bin/rails server
+```
 
-* Database creation
+Open http://localhost:3000.
 
-* Database initialization
+## Tests
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```sh
+bin/rails test
+```

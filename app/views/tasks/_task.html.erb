@@ -1,0 +1,22 @@
+<div id="<%= dom_id task %>">
+  <div>
+    <strong>Title:</strong>
+    <%= task.title %>
+  </div>
+
+  <div>
+    <strong>Description:</strong>
+    <%= simple_format task.description %>
+  </div>
+
+  <div>
+    <strong>Done:</strong>
+    <%= task.done? ? "Yes" : "No" %>
+  </div>
+
+  <div>
+    <strong>Project:</strong>
+    <%= link_to task.project.title, task.project %>
+  </div>
+
+</div>
