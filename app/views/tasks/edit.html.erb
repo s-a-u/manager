@@ -1,6 +1,12 @@
-<h1>Editing Task</h1>
+<% content_for :title, "Editing task" %>
 
-<%= render 'form', task: @task %>
+<h1>Editing task</h1>
 
-<%= link_to 'Show', @task %> |
-<%= link_to 'Back', tasks_path %>
+<%= render "form", task: @task %>
+
+<br>
+
+<div>
+  <%= link_to "Show this task", @task %> |
+  <%= link_to "Back to tasks", tasks_path %>
+</div>

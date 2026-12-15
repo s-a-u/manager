@@ -1,4 +1,4 @@
-require 'test_helper'
+require "test_helper"
 
 class TasksControllerTest < ActionDispatch::IntegrationTest
   setup do
@@ -16,11 +16,24 @@ class TasksControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create task" do
-    assert_difference('Task.count') do
-      post tasks_url, params: { task: { title: @task.title } }
+    assert_difference("Task.count") do
+      post tasks_url, params: { task: { description: @task.description, done: @task.done, project_id: @task.project_id, title: @task.title } }
     end
 
     assert_redirected_to task_url(Task.last)
+  end
+
+  test "should not create task without title" do
+    assert_no_difference("Task.count") do
+      post tasks_url, params: { task: { title: "", project_id: @task.project_id } }
+    end
+
+    assert_response :unprocessable_content
+  end
+
+  test "should prefill project on new" do
+    get new_task_url(project_id: @task.project_id)
+    assert_select "select#task_project_id option[selected][value=?]", @task.project_id.to_s
   end
 
   test "should show task" do
@@ -34,15 +47,15 @@ class TasksControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update task" do
-    patch task_url(@task), params: { task: { title: @task.title } }
+    patch task_url(@task), params: { task: { description: @task.description, done: @task.done, project_id: @task.project_id, title: @task.title } }
     assert_redirected_to task_url(@task)
   end
 
   test "should destroy task" do
-    assert_difference('Task.count', -1) do
+    assert_difference("Task.count", -1) do
       delete task_url(@task)
     end
 
-    assert_redirected_to tasks_url
+    assert_redirected_to project_url(@task.project)
   end
 end
